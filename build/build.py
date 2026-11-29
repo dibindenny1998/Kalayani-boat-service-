@@ -33,7 +33,9 @@ SITE = {
     "instagram": "https://www.instagram.com/k_a_lya_ni__",
     # paste the client's review page links here; the Reviews section shows only when at least one is set
     "google_reviews": "https://g.co/kgs/qvoXvW",
-    "ga4": "G-1MRZT56ZF6",  # Google Analytics 4 measurement ID (client's account)
+    "ga4": "G-1MRZT56ZF6",
+    # Google Search Console: paste only the content="..." value of Google's HTML tag; it is then added to every page
+    "google_verification": "",  # Google Analytics 4 measurement ID (client's account)
     "google_rating": "4.8",  # as shown on the Google listing, Nov 2026; update if it changes
     # as shown on the Tripadvisor listing, Nov 2026; update if they change
     "tripadvisor_rating": "4.8",
@@ -232,6 +234,7 @@ def page(path, title, desc, body, current=None, scripts="", schema=None, og="og-
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 {robots}<link rel="canonical" href="{url}">
+{f'<meta name="google-site-verification" content="{escape(SITE["google_verification"])}">' if SITE["google_verification"] else ""}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kalyani Boat Service">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE["url"]}/assets/img/{og}">
